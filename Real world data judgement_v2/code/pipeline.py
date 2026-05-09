@@ -98,6 +98,7 @@ GROUP_MAX_TOKENS = {
 }
 
 SEGMENT_PARSE_RETRIES = 2
+ROW_DECISION_TIME_COLUMN = "判断该条所用时间（秒）"
 
 STATUS_MAP = {
     "match": "match",
@@ -963,9 +964,21 @@ def save_artifacts(
     summary: Dict[str, Any],
 ) -> None:
     runtime_config.run_dir.mkdir(parents=True, exist_ok=True)
-    pd.DataFrame(output_rows).to_excel(runtime_config.output_excel_path, index=False, engine="openpyxl")
+    build_output_dataframe(output_rows).to_excel(runtime_config.output_excel_path, index=False, engine="openpyxl")
     runtime_config.output_json_path.write_text(json.dumps(json_rows, ensure_ascii=False, indent=2), encoding="utf-8")
     runtime_config.summary_path.write_text(json.dumps(summary, ensure_ascii=False, indent=2), encoding="utf-8")
+
+
+def build_output_dataframe(output_rows: List[Dict[str, Any]]) -> pd.DataFrame:
+    dataframe = pd.DataFrame(output_rows)
+    if dataframe.empty:
+        return dataframe
+    if "row_duration_seconds" in dataframe.columns:
+        dataframe[ROW_DECISION_TIME_COLUMN] = dataframe["row_duration_seconds"]
+        ordered_columns = [column for column in dataframe.columns if column != ROW_DECISION_TIME_COLUMN]
+        ordered_columns.append(ROW_DECISION_TIME_COLUMN)
+        dataframe = dataframe[ordered_columns]
+    return dataframe
 
 
 def build_progress_message(processed: int, total: int, elapsed_seconds: float) -> str:

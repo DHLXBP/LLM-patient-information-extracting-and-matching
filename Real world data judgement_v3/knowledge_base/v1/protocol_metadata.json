@@ -1,0 +1,35 @@
+{
+  "protocol_code": "RWD_EDEMA_TRIAL_SCREENING",
+  "protocol_name": "真实世界数据纳入排除判断知识库",
+  "version": "v1",
+  "source_document": {
+    "file_name": "纳入排除标准.docx",
+    "file_path": "C:\\Users\\wangk\\Desktop\\纳入排除标准.docx",
+    "source_sections": [
+      "4.2 病例诊断标准",
+      "4.2.1 西医诊断标准",
+      "4.2.2 中医诊断标准",
+      "4.3 纳排标准",
+      "4.3.1 纳入标准",
+      "4.3.2 排除标准"
+    ]
+  },
+  "disease_scope": [
+    "DKD",
+    "CKD",
+    "CRS"
+  ],
+  "tcm_scope": [
+    "水肿病",
+    "阳虚证"
+  ],
+  "knowledge_base_principle": "模型只负责证据理解与术语归一，最终逐条判定和汇总由结构化规则完成。",
+  "known_gaps": [
+    "表1 慢性肾脏病诊断标准未从 docx 段落直接提取到详细行内容",
+    "表2 心力衰竭诊断标准未从 docx 段落直接提取到详细行内容",
+    "表3 CKD 1-4 期分期表未从 docx 段落直接提取到详细行内容",
+    "表4 CRS 1-5 型分型表未从 docx 段落直接提取到详细行内容"
+  ],
+  "status": "draft_ready_for_rule_engine",
+  "created_on": "2026-04-23"
+}
