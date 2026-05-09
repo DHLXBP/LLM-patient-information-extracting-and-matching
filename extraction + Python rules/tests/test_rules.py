@@ -9,8 +9,8 @@ from project_loader import load_project_modules
 
 
 CURRENT_FILE = Path(__file__).resolve()
-CODE_DIR = CURRENT_FILE.parents[1]
-EXTRACTION_PROJECT_DIR = CODE_DIR / "extraction + Python rules"
+PROJECT_ROOT = CURRENT_FILE.parents[1]
+EXTRACTION_PROJECT_DIR = PROJECT_ROOT / "code"
 
 MODULES = load_project_modules(EXTRACTION_PROJECT_DIR, ["rules"])
 judge_by_disease = MODULES["rules"].judge_by_disease

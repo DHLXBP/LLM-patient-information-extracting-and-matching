@@ -17,9 +17,9 @@ from typing import Any, Dict, Iterable, Optional
 
 
 PROJECT_DIR = Path(__file__).resolve().parent
-WORKSPACE_ROOT = PROJECT_DIR.parents[1]
+WORKSPACE_ROOT = PROJECT_DIR.parent
 DATA_DIR = WORKSPACE_ROOT / "data"
-RESULT_ROOT = WORKSPACE_ROOT / "result" / "extraction + Python rules"
+RESULT_ROOT = WORKSPACE_ROOT / "result"
 OUTPUT_DIR = RESULT_ROOT / "outputs"
 LOG_DIR = RESULT_ROOT / "logs"
 REVIEW_DIR = RESULT_ROOT / "review"

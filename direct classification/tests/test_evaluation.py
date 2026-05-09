@@ -11,8 +11,8 @@ from project_loader import load_project_modules
 
 
 CURRENT_FILE = Path(__file__).resolve()
-CODE_DIR = CURRENT_FILE.parents[1]
-DIRECT_PROJECT_DIR = CODE_DIR / "direct classification"
+PROJECT_ROOT = CURRENT_FILE.parents[1]
+DIRECT_PROJECT_DIR = PROJECT_ROOT / "code"
 
 MODULES = load_project_modules(DIRECT_PROJECT_DIR, ["evaluation"])
 evaluate_predictions = MODULES["evaluation"].evaluate_predictions

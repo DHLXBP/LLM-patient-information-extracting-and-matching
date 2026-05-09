@@ -1,6 +1,6 @@
-"""`extraction + Python rules` 项目的独立入口。
+"""`direct classification` 项目的独立入口。
 
-这条路线会先让 LLM 抽取结构化字段，再由 Python 规则层给出最终判断。
+这条路线不走 Python 规则层，而是由 LLM 直接给出结构化三分类结果。
 
 如果你在命令行里运行，可以传 `--input`、`--model` 等参数。
 如果你在 PyCharm 里运行，也可以直接把参数写在本文件顶部的
@@ -30,9 +30,9 @@ from config import (
     make_run_id,
     resolve_user_path,
 )
+from direct_classification_route import process_row
 from evaluation import evaluate_predictions
 from excel_io import read_input_excel, write_output_excel
-from extraction_route import process_row
 from llm_client import OpenAICompatibleClient
 from logger_utils import (
     close_logger,
@@ -47,6 +47,8 @@ from review_export import export_review_files
 
 
 # PyCharm 直接运行配置。
+# 如果你想在 PyCharm 里“打开 main.py 直接点运行”，
+# 就把下面的开关改成 True，然后填写路径和模型参数。
 USE_PYCHARM_DIRECT_CONFIG = True
 PYCHARM_INPUT_EXCEL = r"data/test_data_30.xlsx"
 PYCHARM_OUTPUT_EXCEL = r""
@@ -61,9 +63,9 @@ PYCHARM_SEED = DEFAULT_SEED
 def parse_args() -> argparse.Namespace:
     """解析命令行参数。"""
 
-    parser = argparse.ArgumentParser(description="运行 extraction + Python rules 批处理流程")
+    parser = argparse.ArgumentParser(description="运行 direct classification 批处理流程")
     parser.add_argument("--input", help='输入 Excel 路径，例如 "data/test_data_30.xlsx"')
-    parser.add_argument("--output", help='输出 Excel 路径，例如 "result/extraction + Python rules/outputs/output.xlsx"')
+    parser.add_argument("--output", help='输出 Excel 路径，例如 "result/outputs/output.xlsx"')
     parser.add_argument("--model", default=DEFAULT_MODEL, help="LM Studio 中加载的模型名称")
     parser.add_argument("--base-url", default=DEFAULT_BASE_URL, help="LM Studio OpenAI 兼容接口地址")
     parser.add_argument("--timeout", type=int, default=DEFAULT_TIMEOUT_SECONDS, help="单次 LLM 请求超时时间（秒）")
@@ -92,7 +94,7 @@ def build_pycharm_direct_args() -> argparse.Namespace:
 
 
 def build_runtime_config(args: argparse.Namespace) -> RuntimeConfig:
-    """把命令行参数转换成统一运行配置。"""
+    """把参数整理成统一的运行配置对象。"""
 
     input_path = resolve_user_path(args.input) if args.input else discover_default_input_file()
     run_id = make_run_id()
@@ -134,7 +136,7 @@ def write_evaluation_artifact(runtime_config: RuntimeConfig, evaluation_result: 
 
 
 def run_pipeline(runtime_config: RuntimeConfig, llm_client: Optional[Any] = None) -> Dict[str, Any]:
-    """执行整批 extraction + Python rules 流程。"""
+    """执行整批 direct classification 流程。"""
 
     ensure_runtime_directories([runtime_config.output_dir, runtime_config.log_dir, runtime_config.review_dir])
 
@@ -200,7 +202,7 @@ def run_pipeline(runtime_config: RuntimeConfig, llm_client: Optional[Any] = None
         gpu_end_snapshot = get_gpu_snapshot()
 
         summary = {
-            "project_name": "extraction + Python rules",
+            "project_name": "direct classification",
             "run_id": runtime_config.run_id,
             "start_time": run_start_time.strftime("%Y-%m-%d %H:%M:%S"),
             "end_time": run_end_time.strftime("%Y-%m-%d %H:%M:%S"),
@@ -249,7 +251,7 @@ def run_pipeline(runtime_config: RuntimeConfig, llm_client: Optional[Any] = None
         logger.error("运行失败: %s\n%s", exc, traceback.format_exc())
         run_end_time = datetime.now()
         summary = {
-            "project_name": "extraction + Python rules",
+            "project_name": "direct classification",
             "run_id": runtime_config.run_id,
             "start_time": run_start_time.strftime("%Y-%m-%d %H:%M:%S"),
             "end_time": run_end_time.strftime("%Y-%m-%d %H:%M:%S"),
