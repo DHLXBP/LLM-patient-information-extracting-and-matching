@@ -1,0 +1,55 @@
+{
+  "protocol_version": "v2_simplified_grouping",
+  "groups": [
+    {
+      "group_code": "IN_GENERAL",
+      "section_code": "4.3.1",
+      "group_name": "总纳入标准",
+      "applies_to": "ALL",
+      "group_logic": "ALL",
+      "pass_rule": "4条总纳入标准全部满足。",
+      "fail_rule": "任一条总纳入标准明确不满足。",
+      "unknown_rule": "任一条总纳入标准信息不足。"
+    },
+    {
+      "group_code": "IN_DKD",
+      "section_code": "4.3.1",
+      "group_name": "DKD病种纳入标准",
+      "applies_to": "DKD",
+      "group_logic": "ALL",
+      "pass_rule": "西医诊断可归入DKD组。",
+      "fail_rule": "西医诊断明确不能归入DKD组。",
+      "unknown_rule": "DKD分组信息不足。"
+    },
+    {
+      "group_code": "IN_CKD",
+      "section_code": "4.3.1",
+      "group_name": "CKD病种纳入标准",
+      "applies_to": "CKD",
+      "group_logic": "ALL",
+      "pass_rule": "西医诊断可归入CKD 1-4期，且可除外DKD和CRS。",
+      "fail_rule": "CKD组标准任一条明确不满足。",
+      "unknown_rule": "CKD分组或除外信息不足。"
+    },
+    {
+      "group_code": "IN_CRS",
+      "section_code": "4.3.1",
+      "group_name": "CRS病种纳入标准",
+      "applies_to": "CRS",
+      "group_logic": "ALL",
+      "pass_rule": "西医诊断可归入CRS 1-5型，且可除外单纯CKD和DKD。",
+      "fail_rule": "CRS组标准任一条明确不满足。",
+      "unknown_rule": "CRS分组或除外信息不足。"
+    },
+    {
+      "group_code": "EX_GENERAL",
+      "section_code": "4.3.2",
+      "group_name": "排除标准",
+      "applies_to": "ALL",
+      "group_logic": "ANY_TRUE_EXCLUDE",
+      "pass_rule": "任一排除标准成立即排除。",
+      "fail_rule": "全部排除标准均不成立。",
+      "unknown_rule": "关键排除标准信息不足。"
+    }
+  ]
+}

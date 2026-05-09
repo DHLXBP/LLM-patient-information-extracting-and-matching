@@ -1,0 +1,117 @@
+{
+  "protocol_version": "v2_simplified_grouping",
+  "criteria": [
+    {
+      "criterion_code": "IN_GENERAL_001_EDEMA_DISEASE",
+      "group_code": "IN_GENERAL",
+      "title": "符合水肿病诊断标准",
+      "criterion_class": "inclusion",
+      "applies_to": "ALL",
+      "raw_text": "符合水肿病的诊断标准；"
+    },
+    {
+      "criterion_code": "IN_GENERAL_002_YANG_DEFICIENCY",
+      "group_code": "IN_GENERAL",
+      "title": "中医辨证属阳虚证",
+      "criterion_class": "inclusion",
+      "applies_to": "ALL",
+      "raw_text": "中医辨证属阳虚证；"
+    },
+    {
+      "criterion_code": "IN_GENERAL_003_GOOD_ADHERENCE",
+      "group_code": "IN_GENERAL",
+      "title": "中西医治疗医嘱依从性良好",
+      "criterion_class": "inclusion",
+      "applies_to": "ALL",
+      "raw_text": "患者对中西医治疗医嘱依从性良好；"
+    },
+    {
+      "criterion_code": "IN_GENERAL_004_AGE_18_TO_80",
+      "group_code": "IN_GENERAL",
+      "title": "年龄18-80岁",
+      "criterion_class": "inclusion",
+      "applies_to": "ALL",
+      "raw_text": "因本病老龄化倾向，故受试年龄范围定为18-80岁。"
+    },
+    {
+      "criterion_code": "IN_DKD_001_DKD_GROUP",
+      "group_code": "IN_DKD",
+      "title": "西医诊断符合DKD",
+      "criterion_class": "inclusion",
+      "applies_to": "DKD",
+      "raw_text": "糖尿病肾脏病：西医诊断符合DKD；"
+    },
+    {
+      "criterion_code": "IN_CKD_001_CKD_GROUP_1_TO_4",
+      "group_code": "IN_CKD",
+      "title": "西医诊断符合CKD 1-4期",
+      "criterion_class": "inclusion",
+      "applies_to": "CKD",
+      "raw_text": "慢性肾脏病：西医诊断符合CKD 1-4期（表3）；"
+    },
+    {
+      "criterion_code": "IN_CKD_002_EXCLUDE_DKD_AND_CRS",
+      "group_code": "IN_CKD",
+      "title": "CKD路径需除外DKD和CRS",
+      "criterion_class": "inclusion",
+      "applies_to": "CKD",
+      "raw_text": "且除外糖尿病肾脏病及心肾综合征者；"
+    },
+    {
+      "criterion_code": "IN_CRS_001_CRS_GROUP_1_TO_5",
+      "group_code": "IN_CRS",
+      "title": "西医诊断符合CRS 1-5型",
+      "criterion_class": "inclusion",
+      "applies_to": "CRS",
+      "raw_text": "心肾综合征：西医诊断符合CRS 1-5型（表4）；"
+    },
+    {
+      "criterion_code": "IN_CRS_002_EXCLUDE_PURE_CKD_AND_DKD",
+      "group_code": "IN_CRS",
+      "title": "CRS路径需除外单纯CKD和DKD",
+      "criterion_class": "inclusion",
+      "applies_to": "CRS",
+      "raw_text": "且除外单纯慢性肾脏病及糖尿病肾脏病者。"
+    },
+    {
+      "criterion_code": "EX_001_OTHER_CAUSE_OF_EDEMA",
+      "group_code": "EX_GENERAL",
+      "title": "其他原因引起的水肿",
+      "criterion_class": "exclusion",
+      "applies_to": "ALL",
+      "raw_text": "其他原因引起的水肿；"
+    },
+    {
+      "criterion_code": "EX_002_HEMODIALYSIS_OR_CKD5",
+      "group_code": "EX_GENERAL",
+      "title": "肾功能不全血透患者（CKD5期）",
+      "criterion_class": "exclusion",
+      "applies_to": "ALL",
+      "raw_text": "肾功能不全血透患者（CKD5期）；"
+    },
+    {
+      "criterion_code": "EX_003_STUDY_DRUG_ALLERGY",
+      "group_code": "EX_GENERAL",
+      "title": "对研究用药过敏",
+      "criterion_class": "exclusion",
+      "applies_to": "ALL",
+      "raw_text": "对本次研究所用药物过敏者；"
+    },
+    {
+      "criterion_code": "EX_004_PREGNANCY_OR_LACTATION",
+      "group_code": "EX_GENERAL",
+      "title": "妊娠期或哺乳期妇女",
+      "criterion_class": "exclusion",
+      "applies_to": "ALL",
+      "raw_text": "妊娠期或哺乳期的妇女；"
+    },
+    {
+      "criterion_code": "EX_005_PSYCHIATRIC_OR_COGNITIVE_DISORDER",
+      "group_code": "EX_GENERAL",
+      "title": "精神疾病或智力障碍",
+      "criterion_class": "exclusion",
+      "applies_to": "ALL",
+      "raw_text": "精神疾病或智力障碍者；"
+    }
+  ]
+}
