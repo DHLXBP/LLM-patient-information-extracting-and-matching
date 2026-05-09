@@ -1,0 +1,693 @@
+{
+  "protocol_version": "v1_restored_from_old_run",
+  "criteria": [
+    {
+      "criterion_code": "DX_DKD_A_DM_HISTORY",
+      "group_code": "DX_DKD_CORE",
+      "title": "DX_DKD_A_DM_HISTORY",
+      "criterion_class": "diagnosis",
+      "applies_to": "DKD",
+      "raw_text": ""
+    },
+    {
+      "criterion_code": "DX_DKD_B_CAUSAL_RELATION",
+      "group_code": "DX_DKD_CORE",
+      "title": "DX_DKD_B_CAUSAL_RELATION",
+      "criterion_class": "diagnosis",
+      "applies_to": "DKD",
+      "raw_text": ""
+    },
+    {
+      "criterion_code": "DX_DKD_C_EXCLUDE_OTHER_DISEASES",
+      "group_code": "DX_DKD_CORE",
+      "title": "DX_DKD_C_EXCLUDE_OTHER_DISEASES",
+      "criterion_class": "diagnosis",
+      "applies_to": "DKD",
+      "raw_text": ""
+    },
+    {
+      "criterion_code": "DX_DKD_D1_UACR_OR_UAER_THRESHOLD",
+      "group_code": "DX_DKD_CORE",
+      "title": "DX_DKD_D1_UACR_OR_UAER_THRESHOLD",
+      "criterion_class": "diagnosis",
+      "applies_to": "DKD",
+      "raw_text": ""
+    },
+    {
+      "criterion_code": "DX_DKD_D1_REPEAT_3_TO_6_MONTHS_2_OF_3",
+      "group_code": "DX_DKD_CORE",
+      "title": "DX_DKD_D1_REPEAT_3_TO_6_MONTHS_2_OF_3",
+      "criterion_class": "diagnosis",
+      "applies_to": "DKD",
+      "raw_text": ""
+    },
+    {
+      "criterion_code": "DX_DKD_D1_EXCLUDE_INTERFERENCE",
+      "group_code": "DX_DKD_CORE",
+      "title": "DX_DKD_D1_EXCLUDE_INTERFERENCE",
+      "criterion_class": "diagnosis",
+      "applies_to": "DKD",
+      "raw_text": ""
+    },
+    {
+      "criterion_code": "DX_DKD_D2_EGFR_LT_60_OVER_3M",
+      "group_code": "DX_DKD_CORE",
+      "title": "DX_DKD_D2_EGFR_LT_60_OVER_3M",
+      "criterion_class": "diagnosis",
+      "applies_to": "DKD",
+      "raw_text": ""
+    },
+    {
+      "criterion_code": "DX_DKD_D3_RENAL_BIOPSY",
+      "group_code": "DX_DKD_CORE",
+      "title": "DX_DKD_D3_RENAL_BIOPSY",
+      "criterion_class": "diagnosis",
+      "applies_to": "DKD",
+      "raw_text": ""
+    },
+    {
+      "criterion_code": "DX_CKD_A_TABLE1_ANY_ITEM",
+      "group_code": "DX_CKD_CORE",
+      "title": "DX_CKD_A_TABLE1_ANY_ITEM",
+      "criterion_class": "diagnosis",
+      "applies_to": "CKD",
+      "raw_text": ""
+    },
+    {
+      "criterion_code": "DX_CKD_A1_ALBUMINURIA",
+      "group_code": "DX_CKD_CORE",
+      "title": "DX_CKD_A1_ALBUMINURIA",
+      "criterion_class": "diagnosis",
+      "applies_to": "CKD",
+      "raw_text": ""
+    },
+    {
+      "criterion_code": "DX_CKD_A2_URINE_SEDIMENT_ABNORMALITY",
+      "group_code": "DX_CKD_CORE",
+      "title": "DX_CKD_A2_URINE_SEDIMENT_ABNORMALITY",
+      "criterion_class": "diagnosis",
+      "applies_to": "CKD",
+      "raw_text": ""
+    },
+    {
+      "criterion_code": "DX_CKD_A3_TUBULAR_RELATED_LESION",
+      "group_code": "DX_CKD_CORE",
+      "title": "DX_CKD_A3_TUBULAR_RELATED_LESION",
+      "criterion_class": "diagnosis",
+      "applies_to": "CKD",
+      "raw_text": ""
+    },
+    {
+      "criterion_code": "DX_CKD_A4_HISTOLOGY_ABNORMALITY",
+      "group_code": "DX_CKD_CORE",
+      "title": "DX_CKD_A4_HISTOLOGY_ABNORMALITY",
+      "criterion_class": "diagnosis",
+      "applies_to": "CKD",
+      "raw_text": ""
+    },
+    {
+      "criterion_code": "DX_CKD_A5_IMAGING_STRUCTURAL_ABNORMALITY",
+      "group_code": "DX_CKD_CORE",
+      "title": "DX_CKD_A5_IMAGING_STRUCTURAL_ABNORMALITY",
+      "criterion_class": "diagnosis",
+      "applies_to": "CKD",
+      "raw_text": ""
+    },
+    {
+      "criterion_code": "DX_CKD_A6_KIDNEY_TRANSPLANT_HISTORY",
+      "group_code": "DX_CKD_CORE",
+      "title": "DX_CKD_A6_KIDNEY_TRANSPLANT_HISTORY",
+      "criterion_class": "diagnosis",
+      "applies_to": "CKD",
+      "raw_text": ""
+    },
+    {
+      "criterion_code": "DX_CKD_A7_EGFR_LT_60",
+      "group_code": "DX_CKD_CORE",
+      "title": "DX_CKD_A7_EGFR_LT_60",
+      "criterion_class": "diagnosis",
+      "applies_to": "CKD",
+      "raw_text": ""
+    },
+    {
+      "criterion_code": "DX_CKD_B_DURATION_OVER_3M",
+      "group_code": "DX_CKD_CORE",
+      "title": "DX_CKD_B_DURATION_OVER_3M",
+      "criterion_class": "diagnosis",
+      "applies_to": "CKD",
+      "raw_text": ""
+    },
+    {
+      "criterion_code": "DX_CRS_A1_ACUTE_HF_ONSET",
+      "group_code": "DX_CRS_CORE",
+      "title": "DX_CRS_A1_ACUTE_HF_ONSET",
+      "criterion_class": "diagnosis",
+      "applies_to": "CRS",
+      "raw_text": ""
+    },
+    {
+      "criterion_code": "DX_CRS_A1_ACUTE_HF_SYMPTOMS",
+      "group_code": "DX_CRS_CORE",
+      "title": "DX_CRS_A1_ACUTE_HF_SYMPTOMS",
+      "criterion_class": "diagnosis",
+      "applies_to": "CRS",
+      "raw_text": ""
+    },
+    {
+      "criterion_code": "DX_CRS_A1_ACUTE_HF_SIGNS",
+      "group_code": "DX_CRS_CORE",
+      "title": "DX_CRS_A1_ACUTE_HF_SIGNS",
+      "criterion_class": "diagnosis",
+      "applies_to": "CRS",
+      "raw_text": ""
+    },
+    {
+      "criterion_code": "DX_CRS_A1_ACUTE_HF_BNP_NTPROBNP",
+      "group_code": "DX_CRS_CORE",
+      "title": "DX_CRS_A1_ACUTE_HF_BNP_NTPROBNP",
+      "criterion_class": "diagnosis",
+      "applies_to": "CRS",
+      "raw_text": ""
+    },
+    {
+      "criterion_code": "DX_CRS_A1_ACUTE_HF_BNP_LT_100_EXCLUSION",
+      "group_code": "DX_CRS_CORE",
+      "title": "DX_CRS_A1_ACUTE_HF_BNP_LT_100_EXCLUSION",
+      "criterion_class": "diagnosis",
+      "applies_to": "CRS",
+      "raw_text": ""
+    },
+    {
+      "criterion_code": "DX_CRS_A1_ACUTE_HF_NTPROBNP_LT_300_EXCLUSION",
+      "group_code": "DX_CRS_CORE",
+      "title": "DX_CRS_A1_ACUTE_HF_NTPROBNP_LT_300_EXCLUSION",
+      "criterion_class": "diagnosis",
+      "applies_to": "CRS",
+      "raw_text": ""
+    },
+    {
+      "criterion_code": "DX_CRS_A1_ACUTE_HF_BNP_GT_400",
+      "group_code": "DX_CRS_CORE",
+      "title": "DX_CRS_A1_ACUTE_HF_BNP_GT_400",
+      "criterion_class": "diagnosis",
+      "applies_to": "CRS",
+      "raw_text": ""
+    },
+    {
+      "criterion_code": "DX_CRS_A1_ACUTE_HF_NTPROBNP_GT_450_AGE_LT_50",
+      "group_code": "DX_CRS_CORE",
+      "title": "DX_CRS_A1_ACUTE_HF_NTPROBNP_GT_450_AGE_LT_50",
+      "criterion_class": "diagnosis",
+      "applies_to": "CRS",
+      "raw_text": ""
+    },
+    {
+      "criterion_code": "DX_CRS_A1_ACUTE_HF_NTPROBNP_GT_900_AGE_50_TO_75",
+      "group_code": "DX_CRS_CORE",
+      "title": "DX_CRS_A1_ACUTE_HF_NTPROBNP_GT_900_AGE_50_TO_75",
+      "criterion_class": "diagnosis",
+      "applies_to": "CRS",
+      "raw_text": ""
+    },
+    {
+      "criterion_code": "DX_CRS_A1_ACUTE_HF_NTPROBNP_GT_1800_AGE_GT_75",
+      "group_code": "DX_CRS_CORE",
+      "title": "DX_CRS_A1_ACUTE_HF_NTPROBNP_GT_1800_AGE_GT_75",
+      "criterion_class": "diagnosis",
+      "applies_to": "CRS",
+      "raw_text": ""
+    },
+    {
+      "criterion_code": "DX_CRS_A1_ACUTE_HF_CXR",
+      "group_code": "DX_CRS_CORE",
+      "title": "DX_CRS_A1_ACUTE_HF_CXR",
+      "criterion_class": "diagnosis",
+      "applies_to": "CRS",
+      "raw_text": ""
+    },
+    {
+      "criterion_code": "DX_CRS_A2_CHRONIC_HF_SYMPTOMS",
+      "group_code": "DX_CRS_CORE",
+      "title": "DX_CRS_A2_CHRONIC_HF_SYMPTOMS",
+      "criterion_class": "diagnosis",
+      "applies_to": "CRS",
+      "raw_text": ""
+    },
+    {
+      "criterion_code": "DX_CRS_A2_CHRONIC_HF_SIGNS",
+      "group_code": "DX_CRS_CORE",
+      "title": "DX_CRS_A2_CHRONIC_HF_SIGNS",
+      "criterion_class": "diagnosis",
+      "applies_to": "CRS",
+      "raw_text": ""
+    },
+    {
+      "criterion_code": "DX_CRS_A2_CHRONIC_HF_BNP_NTPROBNP",
+      "group_code": "DX_CRS_CORE",
+      "title": "DX_CRS_A2_CHRONIC_HF_BNP_NTPROBNP",
+      "criterion_class": "diagnosis",
+      "applies_to": "CRS",
+      "raw_text": ""
+    },
+    {
+      "criterion_code": "DX_CRS_A2_CHRONIC_HF_ECHO",
+      "group_code": "DX_CRS_CORE",
+      "title": "DX_CRS_A2_CHRONIC_HF_ECHO",
+      "criterion_class": "diagnosis",
+      "applies_to": "CRS",
+      "raw_text": ""
+    },
+    {
+      "criterion_code": "DX_CRS_B1_AKI_SCR_48H",
+      "group_code": "DX_CRS_CORE",
+      "title": "DX_CRS_B1_AKI_SCR_48H",
+      "criterion_class": "diagnosis",
+      "applies_to": "CRS",
+      "raw_text": ""
+    },
+    {
+      "criterion_code": "DX_CRS_B1_AKI_SCR_7D",
+      "group_code": "DX_CRS_CORE",
+      "title": "DX_CRS_B1_AKI_SCR_7D",
+      "criterion_class": "diagnosis",
+      "applies_to": "CRS",
+      "raw_text": ""
+    },
+    {
+      "criterion_code": "DX_CRS_B1_AKI_URINE_OUTPUT",
+      "group_code": "DX_CRS_CORE",
+      "title": "DX_CRS_B1_AKI_URINE_OUTPUT",
+      "criterion_class": "diagnosis",
+      "applies_to": "CRS",
+      "raw_text": ""
+    },
+    {
+      "criterion_code": "DX_CRS_B1_AKI_BASELINE_OR_OLIGURIA_QUALIFIER",
+      "group_code": "DX_CRS_CORE",
+      "title": "DX_CRS_B1_AKI_BASELINE_OR_OLIGURIA_QUALIFIER",
+      "criterion_class": "diagnosis",
+      "applies_to": "CRS",
+      "raw_text": ""
+    },
+    {
+      "criterion_code": "DX_CRS_B1_AKI_URINE_CREATININE_EXCRETION",
+      "group_code": "DX_CRS_CORE",
+      "title": "DX_CRS_B1_AKI_URINE_CREATININE_EXCRETION",
+      "criterion_class": "diagnosis",
+      "applies_to": "CRS",
+      "raw_text": ""
+    },
+    {
+      "criterion_code": "DX_CRS_B2_CRF_CKD_HISTORY",
+      "group_code": "DX_CRS_CORE",
+      "title": "DX_CRS_B2_CRF_CKD_HISTORY",
+      "criterion_class": "diagnosis",
+      "applies_to": "CRS",
+      "raw_text": ""
+    },
+    {
+      "criterion_code": "DX_CRS_B2_CRF_LONG_TERM_NOCTURIA",
+      "group_code": "DX_CRS_CORE",
+      "title": "DX_CRS_B2_CRF_LONG_TERM_NOCTURIA",
+      "criterion_class": "diagnosis",
+      "applies_to": "CRS",
+      "raw_text": ""
+    },
+    {
+      "criterion_code": "DX_CRS_B2_CRF_ANEMIA_NO_BLEEDING",
+      "group_code": "DX_CRS_CORE",
+      "title": "DX_CRS_B2_CRF_ANEMIA_NO_BLEEDING",
+      "criterion_class": "diagnosis",
+      "applies_to": "CRS",
+      "raw_text": ""
+    },
+    {
+      "criterion_code": "DX_CRS_B2_CRF_HYPERPHOSPHATEMIA",
+      "group_code": "DX_CRS_CORE",
+      "title": "DX_CRS_B2_CRF_HYPERPHOSPHATEMIA",
+      "criterion_class": "diagnosis",
+      "applies_to": "CRS",
+      "raw_text": ""
+    },
+    {
+      "criterion_code": "DX_CRS_B2_CRF_HYPOCALCEMIA_WITH_IPTH",
+      "group_code": "DX_CRS_CORE",
+      "title": "DX_CRS_B2_CRF_HYPOCALCEMIA_WITH_IPTH",
+      "criterion_class": "diagnosis",
+      "applies_to": "CRS",
+      "raw_text": ""
+    },
+    {
+      "criterion_code": "DX_CRS_B2_CRF_SMALL_BILATERAL_KIDNEYS",
+      "group_code": "DX_CRS_CORE",
+      "title": "DX_CRS_B2_CRF_SMALL_BILATERAL_KIDNEYS",
+      "criterion_class": "diagnosis",
+      "applies_to": "CRS",
+      "raw_text": ""
+    },
+    {
+      "criterion_code": "DX_CRS_B2_CRF_EXCEPTION_DISEASE",
+      "group_code": "DX_CRS_CORE",
+      "title": "DX_CRS_B2_CRF_EXCEPTION_DISEASE",
+      "criterion_class": "diagnosis",
+      "applies_to": "CRS",
+      "raw_text": ""
+    },
+    {
+      "criterion_code": "DX_TCM_EDEMA_HEAD_FACE",
+      "group_code": "DX_TCM_EDEMA",
+      "title": "DX_TCM_EDEMA_HEAD_FACE",
+      "criterion_class": "diagnosis",
+      "applies_to": "ALL",
+      "raw_text": ""
+    },
+    {
+      "criterion_code": "DX_TCM_EDEMA_LIMBS",
+      "group_code": "DX_TCM_EDEMA",
+      "title": "DX_TCM_EDEMA_LIMBS",
+      "criterion_class": "diagnosis",
+      "applies_to": "ALL",
+      "raw_text": ""
+    },
+    {
+      "criterion_code": "DX_TCM_EDEMA_ABDOMEN_BACK",
+      "group_code": "DX_TCM_EDEMA",
+      "title": "DX_TCM_EDEMA_ABDOMEN_BACK",
+      "criterion_class": "diagnosis",
+      "applies_to": "ALL",
+      "raw_text": ""
+    },
+    {
+      "criterion_code": "DX_TCM_EDEMA_GENERALIZED",
+      "group_code": "DX_TCM_EDEMA",
+      "title": "DX_TCM_EDEMA_GENERALIZED",
+      "criterion_class": "diagnosis",
+      "applies_to": "ALL",
+      "raw_text": ""
+    },
+    {
+      "criterion_code": "DX_TCM_YANG_1_AVERSION_TO_COLD",
+      "group_code": "DX_TCM_YANG_DEFICIENCY",
+      "title": "DX_TCM_YANG_1_AVERSION_TO_COLD",
+      "criterion_class": "diagnosis",
+      "applies_to": "ALL",
+      "raw_text": ""
+    },
+    {
+      "criterion_code": "DX_TCM_YANG_2_CLEAR_LONG_URINE",
+      "group_code": "DX_TCM_YANG_DEFICIENCY",
+      "title": "DX_TCM_YANG_2_CLEAR_LONG_URINE",
+      "criterion_class": "diagnosis",
+      "applies_to": "ALL",
+      "raw_text": ""
+    },
+    {
+      "criterion_code": "DX_TCM_YANG_3_PALE_FACE",
+      "group_code": "DX_TCM_YANG_DEFICIENCY",
+      "title": "DX_TCM_YANG_3_PALE_FACE",
+      "criterion_class": "diagnosis",
+      "applies_to": "ALL",
+      "raw_text": ""
+    },
+    {
+      "criterion_code": "DX_TCM_YANG_4_FATIGUE",
+      "group_code": "DX_TCM_YANG_DEFICIENCY",
+      "title": "DX_TCM_YANG_4_FATIGUE",
+      "criterion_class": "diagnosis",
+      "applies_to": "ALL",
+      "raw_text": ""
+    },
+    {
+      "criterion_code": "DX_TCM_YANG_5_SHORTNESS_LOW_VOICE",
+      "group_code": "DX_TCM_YANG_DEFICIENCY",
+      "title": "DX_TCM_YANG_5_SHORTNESS_LOW_VOICE",
+      "criterion_class": "diagnosis",
+      "applies_to": "ALL",
+      "raw_text": ""
+    },
+    {
+      "criterion_code": "DX_TCM_YANG_6_WEAK_PULSE",
+      "group_code": "DX_TCM_YANG_DEFICIENCY",
+      "title": "DX_TCM_YANG_6_WEAK_PULSE",
+      "criterion_class": "diagnosis",
+      "applies_to": "ALL",
+      "raw_text": ""
+    },
+    {
+      "criterion_code": "DX_TCM_YANG_7_WORSE_ON_ACTIVITY",
+      "group_code": "DX_TCM_YANG_DEFICIENCY",
+      "title": "DX_TCM_YANG_7_WORSE_ON_ACTIVITY",
+      "criterion_class": "diagnosis",
+      "applies_to": "ALL",
+      "raw_text": ""
+    },
+    {
+      "criterion_code": "IN_GENERAL_001_EDEMA_DIAGNOSIS",
+      "group_code": "IN_GENERAL",
+      "title": "IN_GENERAL_001_EDEMA_DIAGNOSIS",
+      "criterion_class": "inclusion",
+      "applies_to": "ALL",
+      "raw_text": ""
+    },
+    {
+      "criterion_code": "IN_GENERAL_002_YANG_DEFICIENCY",
+      "group_code": "IN_GENERAL",
+      "title": "IN_GENERAL_002_YANG_DEFICIENCY",
+      "criterion_class": "inclusion",
+      "applies_to": "ALL",
+      "raw_text": ""
+    },
+    {
+      "criterion_code": "IN_GENERAL_003_GOOD_ADHERENCE",
+      "group_code": "IN_GENERAL",
+      "title": "IN_GENERAL_003_GOOD_ADHERENCE",
+      "criterion_class": "inclusion",
+      "applies_to": "ALL",
+      "raw_text": ""
+    },
+    {
+      "criterion_code": "IN_GENERAL_004_CONSENT_AND_QUESTIONNAIRE",
+      "group_code": "IN_GENERAL",
+      "title": "IN_GENERAL_004_CONSENT_AND_QUESTIONNAIRE",
+      "criterion_class": "inclusion",
+      "applies_to": "ALL",
+      "raw_text": ""
+    },
+    {
+      "criterion_code": "IN_GENERAL_005_AGE_18_TO_80",
+      "group_code": "IN_GENERAL",
+      "title": "IN_GENERAL_005_AGE_18_TO_80",
+      "criterion_class": "inclusion",
+      "applies_to": "ALL",
+      "raw_text": ""
+    },
+    {
+      "criterion_code": "IN_DKD_001_DKD_DIAGNOSIS",
+      "group_code": "IN_DKD",
+      "title": "IN_DKD_001_DKD_DIAGNOSIS",
+      "criterion_class": "inclusion",
+      "applies_to": "DKD",
+      "raw_text": ""
+    },
+    {
+      "criterion_code": "IN_CKD_001_CKD_DIAGNOSIS",
+      "group_code": "IN_CKD",
+      "title": "IN_CKD_001_CKD_DIAGNOSIS",
+      "criterion_class": "inclusion",
+      "applies_to": "CKD",
+      "raw_text": ""
+    },
+    {
+      "criterion_code": "IN_CKD_002_CKD_STAGE_1_TO_4",
+      "group_code": "IN_CKD",
+      "title": "IN_CKD_002_CKD_STAGE_1_TO_4",
+      "criterion_class": "inclusion",
+      "applies_to": "CKD",
+      "raw_text": ""
+    },
+    {
+      "criterion_code": "IN_CKD_002_STAGE_G1",
+      "group_code": "IN_CKD",
+      "title": "IN_CKD_002_STAGE_G1",
+      "criterion_class": "inclusion",
+      "applies_to": "CKD",
+      "raw_text": ""
+    },
+    {
+      "criterion_code": "IN_CKD_002_STAGE_G2",
+      "group_code": "IN_CKD",
+      "title": "IN_CKD_002_STAGE_G2",
+      "criterion_class": "inclusion",
+      "applies_to": "CKD",
+      "raw_text": ""
+    },
+    {
+      "criterion_code": "IN_CKD_002_STAGE_G3A",
+      "group_code": "IN_CKD",
+      "title": "IN_CKD_002_STAGE_G3A",
+      "criterion_class": "inclusion",
+      "applies_to": "CKD",
+      "raw_text": ""
+    },
+    {
+      "criterion_code": "IN_CKD_002_STAGE_G3B",
+      "group_code": "IN_CKD",
+      "title": "IN_CKD_002_STAGE_G3B",
+      "criterion_class": "inclusion",
+      "applies_to": "CKD",
+      "raw_text": ""
+    },
+    {
+      "criterion_code": "IN_CKD_002_STAGE_G4",
+      "group_code": "IN_CKD",
+      "title": "IN_CKD_002_STAGE_G4",
+      "criterion_class": "inclusion",
+      "applies_to": "CKD",
+      "raw_text": ""
+    },
+    {
+      "criterion_code": "IN_CKD_002_STAGE_G5_EXCLUDE",
+      "group_code": "IN_CKD",
+      "title": "IN_CKD_002_STAGE_G5_EXCLUDE",
+      "criterion_class": "inclusion",
+      "applies_to": "CKD",
+      "raw_text": ""
+    },
+    {
+      "criterion_code": "IN_CKD_003_EXCLUDE_DKD",
+      "group_code": "IN_CKD",
+      "title": "IN_CKD_003_EXCLUDE_DKD",
+      "criterion_class": "inclusion",
+      "applies_to": "CKD",
+      "raw_text": ""
+    },
+    {
+      "criterion_code": "IN_CKD_004_EXCLUDE_CRS",
+      "group_code": "IN_CKD",
+      "title": "IN_CKD_004_EXCLUDE_CRS",
+      "criterion_class": "inclusion",
+      "applies_to": "CKD",
+      "raw_text": ""
+    },
+    {
+      "criterion_code": "IN_CRS_001_CRS_DIAGNOSIS",
+      "group_code": "IN_CRS",
+      "title": "IN_CRS_001_CRS_DIAGNOSIS",
+      "criterion_class": "inclusion",
+      "applies_to": "CRS",
+      "raw_text": ""
+    },
+    {
+      "criterion_code": "IN_CRS_002_CRS_TYPE_1_TO_5",
+      "group_code": "IN_CRS",
+      "title": "IN_CRS_002_CRS_TYPE_1_TO_5",
+      "criterion_class": "inclusion",
+      "applies_to": "CRS",
+      "raw_text": ""
+    },
+    {
+      "criterion_code": "IN_CRS_002_TYPE_1_ACUTE_CARDIORENAL",
+      "group_code": "IN_CRS",
+      "title": "IN_CRS_002_TYPE_1_ACUTE_CARDIORENAL",
+      "criterion_class": "inclusion",
+      "applies_to": "CRS",
+      "raw_text": ""
+    },
+    {
+      "criterion_code": "IN_CRS_002_TYPE_2_CHRONIC_CARDIORENAL",
+      "group_code": "IN_CRS",
+      "title": "IN_CRS_002_TYPE_2_CHRONIC_CARDIORENAL",
+      "criterion_class": "inclusion",
+      "applies_to": "CRS",
+      "raw_text": ""
+    },
+    {
+      "criterion_code": "IN_CRS_002_TYPE_3_ACUTE_RENOCARDIAC",
+      "group_code": "IN_CRS",
+      "title": "IN_CRS_002_TYPE_3_ACUTE_RENOCARDIAC",
+      "criterion_class": "inclusion",
+      "applies_to": "CRS",
+      "raw_text": ""
+    },
+    {
+      "criterion_code": "IN_CRS_002_TYPE_4_CHRONIC_RENOCARDIAC",
+      "group_code": "IN_CRS",
+      "title": "IN_CRS_002_TYPE_4_CHRONIC_RENOCARDIAC",
+      "criterion_class": "inclusion",
+      "applies_to": "CRS",
+      "raw_text": ""
+    },
+    {
+      "criterion_code": "IN_CRS_002_TYPE_5_SECONDARY_CARDIORENAL",
+      "group_code": "IN_CRS",
+      "title": "IN_CRS_002_TYPE_5_SECONDARY_CARDIORENAL",
+      "criterion_class": "inclusion",
+      "applies_to": "CRS",
+      "raw_text": ""
+    },
+    {
+      "criterion_code": "IN_CRS_003_EXCLUDE_PURE_CKD",
+      "group_code": "IN_CRS",
+      "title": "IN_CRS_003_EXCLUDE_PURE_CKD",
+      "criterion_class": "inclusion",
+      "applies_to": "CRS",
+      "raw_text": ""
+    },
+    {
+      "criterion_code": "IN_CRS_004_EXCLUDE_DKD",
+      "group_code": "IN_CRS",
+      "title": "IN_CRS_004_EXCLUDE_DKD",
+      "criterion_class": "inclusion",
+      "applies_to": "CRS",
+      "raw_text": ""
+    },
+    {
+      "criterion_code": "EX_001_OTHER_CAUSE_OF_EDEMA",
+      "group_code": "EX_GENERAL",
+      "title": "EX_001_OTHER_CAUSE_OF_EDEMA",
+      "criterion_class": "exclusion",
+      "applies_to": "ALL",
+      "raw_text": ""
+    },
+    {
+      "criterion_code": "EX_002_HEMODIALYSIS_OR_CKD5",
+      "group_code": "EX_GENERAL",
+      "title": "EX_002_HEMODIALYSIS_OR_CKD5",
+      "criterion_class": "exclusion",
+      "applies_to": "ALL",
+      "raw_text": ""
+    },
+    {
+      "criterion_code": "EX_003_STUDY_DRUG_ALLERGY",
+      "group_code": "EX_GENERAL",
+      "title": "EX_003_STUDY_DRUG_ALLERGY",
+      "criterion_class": "exclusion",
+      "applies_to": "ALL",
+      "raw_text": ""
+    },
+    {
+      "criterion_code": "EX_004_PREGNANCY_OR_LACTATION",
+      "group_code": "EX_GENERAL",
+      "title": "EX_004_PREGNANCY_OR_LACTATION",
+      "criterion_class": "exclusion",
+      "applies_to": "ALL",
+      "raw_text": ""
+    },
+    {
+      "criterion_code": "EX_005_PSYCHIATRIC_OR_COGNITIVE_DISORDER",
+      "group_code": "EX_GENERAL",
+      "title": "EX_005_PSYCHIATRIC_OR_COGNITIVE_DISORDER",
+      "criterion_class": "exclusion",
+      "applies_to": "ALL",
+      "raw_text": ""
+    },
+    {
+      "criterion_code": "EX_006_OTHER_DRUG_TRIAL_WITHIN_1_MONTH_OR_ONGOING",
+      "group_code": "EX_GENERAL",
+      "title": "EX_006_OTHER_DRUG_TRIAL_WITHIN_1_MONTH_OR_ONGOING",
+      "criterion_class": "exclusion",
+      "applies_to": "ALL",
+      "raw_text": ""
+    }
+  ]
+}

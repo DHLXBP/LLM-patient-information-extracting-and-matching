@@ -1,0 +1,55 @@
+# Python/runtime artifacts
+__pycache__/
+*.py[cod]
+*.pyo
+*.pyd
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+
+# Virtual environments
+.venv/
+venv/
+env/
+
+# IDE/editor/OS files
+.idea/
+.vscode/
+.DS_Store
+Thumbs.db
+
+# Logs, checkpoints, generated outputs
+*.log
+*.jsonl
+_last_llm_output.txt
+result/
+**/result/
+**/outputs/
+**/logs/
+**/review/
+
+# Temporary files
+tmp*/
+*.tmp
+*.bak
+*.swp
+
+# Office lock/temp files
+~$*
+
+# Local secrets/configuration
+.env
+.env.*
+*.pem
+
+# Raw patient data and large binary research inputs/outputs
+data/
+*.xlsx
+*.xls
+*.xlsm
+*.csv
+
+# Large external reference documents kept outside Git by default
+*.pdf
+*.docx
+*.zip

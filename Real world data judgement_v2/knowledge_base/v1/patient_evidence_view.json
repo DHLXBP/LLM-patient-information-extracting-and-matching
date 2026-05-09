@@ -1,0 +1,148 @@
+{
+  "protocol_version": "v1",
+  "schema_name": "patient_evidence_view",
+  "description": "统一患者证据视图，用于把真实世界数据整理成规则层可消费的结构化对象。LLM 负责证据抽取与归一，规则层负责逐条判断。",
+  "top_level_fields": [
+    {
+      "field_group": "patient_identity",
+      "fields": [
+        {"field_key": "patient_id", "type": "string", "required": true, "description": "患者唯一标识"},
+        {"field_key": "visit_id", "type": "string", "required": false, "description": "就诊或住院唯一标识"},
+        {"field_key": "screening_date", "type": "date", "required": false, "description": "以哪一天作为试验筛选时点"}
+      ]
+    },
+    {
+      "field_group": "demographics",
+      "fields": [
+        {"field_key": "age", "type": "number", "unit": "year", "required": true, "description": "筛选时年龄"},
+        {"field_key": "sex", "type": "enum", "allowed_values": ["male", "female", "unknown"], "required": true, "description": "生物学性别"},
+        {"field_key": "pregnancy_status", "type": "enum", "allowed_values": ["pregnant", "not_pregnant", "unknown", "not_applicable"], "required": false, "description": "妊娠状态"},
+        {"field_key": "lactation_status", "type": "enum", "allowed_values": ["lactating", "not_lactating", "unknown", "not_applicable"], "required": false, "description": "哺乳状态"}
+      ]
+    },
+    {
+      "field_group": "diagnoses",
+      "fields": [
+        {"field_key": "dm_diagnosis", "type": "judgment", "required": false, "description": "是否存在糖尿病诊断或病史"},
+        {"field_key": "dkd_diagnosis", "type": "judgment", "required": false, "description": "是否存在 DKD 诊断"},
+        {"field_key": "ckd_diagnosis", "type": "judgment", "required": false, "description": "是否存在 CKD 诊断"},
+        {"field_key": "crs_diagnosis", "type": "judgment", "required": false, "description": "是否存在 CRS 诊断"},
+        {"field_key": "psychiatric_disorder", "type": "judgment", "required": false, "description": "是否存在精神疾病"},
+        {"field_key": "cognitive_impairment", "type": "judgment", "required": false, "description": "是否存在智力障碍"},
+        {"field_key": "alternative_edema_cause", "type": "judgment", "required": false, "description": "是否存在其他原因导致的水肿"},
+        {"field_key": "other_glomerular_or_systemic_disease", "type": "judgment", "required": false, "description": "是否存在其他原发性/继发性肾小球疾病或系统性疾病"}
+      ]
+    },
+    {
+      "field_group": "tcm_findings",
+      "fields": [
+        {"field_key": "edema_head_face", "type": "judgment", "required": false, "description": "头面部浮肿"},
+        {"field_key": "edema_limbs", "type": "judgment", "required": false, "description": "四肢浮肿"},
+        {"field_key": "edema_abdomen_back", "type": "judgment", "required": false, "description": "腹背水肿"},
+        {"field_key": "generalized_edema", "type": "judgment", "required": false, "description": "全身水肿"},
+        {"field_key": "yang_aversion_to_cold", "type": "judgment", "required": false, "description": "畏寒肢冷"},
+        {"field_key": "yang_clear_long_urine", "type": "judgment", "required": false, "description": "小便清长"},
+        {"field_key": "yang_pale_face", "type": "judgment", "required": false, "description": "面色晄白"},
+        {"field_key": "yang_fatigue", "type": "judgment", "required": false, "description": "神疲乏力"},
+        {"field_key": "yang_shortness_low_voice", "type": "judgment", "required": false, "description": "少气懒言"},
+        {"field_key": "yang_weak_pulse", "type": "judgment", "required": false, "description": "脉虚"},
+        {"field_key": "yang_worse_on_activity", "type": "judgment", "required": false, "description": "动则诸症加剧"}
+      ]
+    },
+    {
+      "field_group": "renal_labs_and_tests",
+      "fields": [
+        {"field_key": "uacr_measurements", "type": "timeseries_number", "unit": "mg/g", "required": false, "description": "UACR 序列，需保留数值和日期"},
+        {"field_key": "uaer_measurements", "type": "timeseries_number", "unit": "mg/24h", "required": false, "description": "UAER 序列，需保留数值和日期"},
+        {"field_key": "egfr_measurements", "type": "timeseries_number", "unit": "ml/min/1.73m2", "required": false, "description": "eGFR 序列"},
+        {"field_key": "scr_measurements", "type": "timeseries_number", "unit": "μmol/L", "required": false, "description": "血肌酐序列"},
+        {"field_key": "urine_output_measurements", "type": "timeseries_number", "unit": "ml/kg/h", "required": false, "description": "尿量监测序列"},
+        {"field_key": "urine_creatinine_excretion_measurements", "type": "timeseries_number", "required": false, "description": "尿肌酐排泄量序列"},
+        {"field_key": "albuminuria", "type": "judgment", "required": false, "description": "是否存在白蛋白尿"},
+        {"field_key": "urine_sediment_abnormality", "type": "judgment", "required": false, "description": "尿沉渣异常"},
+        {"field_key": "tubular_related_lesion", "type": "judgment", "required": false, "description": "肾小管相关病变"},
+        {"field_key": "histology_abnormality", "type": "judgment", "required": false, "description": "组织学异常"},
+        {"field_key": "imaging_structural_abnormality", "type": "judgment", "required": false, "description": "影像学结构异常"},
+        {"field_key": "kidney_transplant_history", "type": "judgment", "required": false, "description": "肾移植病史"},
+        {"field_key": "renal_biopsy_dkd_support", "type": "judgment", "required": false, "description": "肾活检是否支持 DKD"},
+        {"field_key": "infection_or_other_interference_excluded", "type": "judgment", "required": false, "description": "是否明确排除感染等干扰因素"},
+        {"field_key": "ckd_stage", "type": "enum", "allowed_values": ["G1", "G2", "G3a", "G3b", "G4", "G5", "unknown"], "required": false, "description": "按 eGFR 归一后的 CKD 分期"},
+        {"field_key": "hemodialysis_status", "type": "enum", "allowed_values": ["yes", "no", "unknown"], "required": false, "description": "是否正在血液透析"}
+      ]
+    },
+    {
+      "field_group": "cardiac_labs_and_tests",
+      "fields": [
+        {"field_key": "bnp_measurements", "type": "timeseries_number", "unit": "ng/L", "required": false, "description": "BNP 序列"},
+        {"field_key": "ntprobnp_measurements", "type": "timeseries_number", "unit": "ng/L", "required": false, "description": "NT-proBNP 序列"},
+        {"field_key": "acute_hf_onset", "type": "judgment", "required": false, "description": "是否存在急性起病/短时间加重"},
+        {"field_key": "acute_hf_typical_symptoms", "type": "list_judgment", "required": false, "description": "急性心衰典型症状明细"},
+        {"field_key": "acute_hf_typical_signs", "type": "list_judgment", "required": false, "description": "急性心衰典型体征明细"},
+        {"field_key": "acute_hf_cxr_findings", "type": "list_judgment", "required": false, "description": "胸片支持急性心衰的表现"},
+        {"field_key": "chronic_hf_symptoms", "type": "list_judgment", "required": false, "description": "慢性心衰相关症状明细"},
+        {"field_key": "chronic_hf_signs", "type": "list_judgment", "required": false, "description": "慢性心衰相关体征明细"},
+        {"field_key": "echo_structural_or_functional_abnormality", "type": "list_judgment", "required": false, "description": "超声心动图支持项"}
+      ]
+    },
+    {
+      "field_group": "supportive_ckf_markers",
+      "fields": [
+        {"field_key": "ckd_history", "type": "judgment", "required": false, "description": "是否存在 CKD 病史"},
+        {"field_key": "long_term_nocturia", "type": "judgment", "required": false, "description": "是否存在长期夜尿增多"},
+        {"field_key": "moderate_severe_anemia_without_bleeding", "type": "judgment", "required": false, "description": "无失血情况下中重度贫血"},
+        {"field_key": "hyperphosphatemia", "type": "judgment", "required": false, "description": "明显高磷血症"},
+        {"field_key": "hypocalcemia_with_ipth_elevated", "type": "judgment", "required": false, "description": "低钙血症伴 iPTH 升高"},
+        {"field_key": "bilateral_small_kidneys", "type": "judgment", "required": false, "description": "双肾缩小"},
+        {"field_key": "crf_exception_disease", "type": "string_list", "required": false, "description": "导致肾脏不缩小的慢性肾衰例外病种"}
+      ]
+    },
+    {
+      "field_group": "trial_screening_fields",
+      "fields": [
+        {"field_key": "good_adherence", "type": "judgment", "required": false, "description": "依从性良好"},
+        {"field_key": "can_understand_questionnaire", "type": "judgment", "required": false, "description": "能理解并配合问卷"},
+        {"field_key": "informed_consent_signed", "type": "judgment", "required": false, "description": "是否签署知情同意"},
+        {"field_key": "study_drug_allergy", "type": "judgment", "required": false, "description": "是否对研究药物过敏"},
+        {"field_key": "other_drug_trial_ongoing", "type": "judgment", "required": false, "description": "是否正在参加其他药物临床试验"},
+        {"field_key": "other_drug_trial_within_1_month", "type": "judgment", "required": false, "description": "近 1 月内是否参加过其他药物临床试验"}
+      ]
+    },
+    {
+      "field_group": "disease_subtype_fields",
+      "fields": [
+        {"field_key": "crs_subtype", "type": "enum", "allowed_values": ["1型", "2型", "3型", "4型", "5型", "unknown"], "required": false, "description": "CRS 分型"},
+        {"field_key": "pure_ckd_without_cardiac_component", "type": "judgment", "required": false, "description": "是否为单纯 CKD"},
+        {"field_key": "dkd_excluded_for_ckd_path", "type": "judgment", "required": false, "description": "CKD 纳入路径下是否除外 DKD"},
+        {"field_key": "crs_excluded_for_ckd_path", "type": "judgment", "required": false, "description": "CKD 纳入路径下是否除外 CRS"}
+      ]
+    },
+    {
+      "field_group": "evidence_trace",
+      "fields": [
+        {"field_key": "evidence_items", "type": "list_object", "required": true, "description": "全部证据片段集合"},
+        {"field_key": "source_documents", "type": "list_object", "required": false, "description": "来源文档清单"},
+        {"field_key": "timeline_events", "type": "list_object", "required": false, "description": "按日期排序的关键事件"},
+        {"field_key": "manual_review_flags", "type": "string_list", "required": false, "description": "需要人工复核的原因"}
+      ]
+    }
+  ],
+  "evidence_item_schema": {
+    "fields": [
+      {"field_key": "evidence_id", "type": "string", "required": true},
+      {"field_key": "source_domain", "type": "enum", "allowed_values": ["note", "diagnosis", "lab", "imaging", "pathology", "order", "followup", "screening_form", "other"], "required": true},
+      {"field_key": "source_name", "type": "string", "required": false},
+      {"field_key": "event_date", "type": "date", "required": false},
+      {"field_key": "field_key", "type": "string", "required": true},
+      {"field_key": "normalized_value", "type": "string_or_number_or_boolean", "required": false},
+      {"field_key": "unit", "type": "string", "required": false},
+      {"field_key": "assertion", "type": "enum", "allowed_values": ["positive", "negative", "unknown", "conflict"], "required": true},
+      {"field_key": "evidence_text", "type": "string", "required": false},
+      {"field_key": "llm_extracted", "type": "boolean", "required": true},
+      {"field_key": "confidence", "type": "number", "required": false}
+    ]
+  },
+  "judgment_type_definition": {
+    "allowed_values": ["match", "not_match", "unknown", "conflict"],
+    "note": "统一用于条款级判断和患者证据视图中的布尔型临床事实表达。"
+  }
+}

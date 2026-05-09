@@ -1,0 +1,273 @@
+{
+  "protocol_version": "v1",
+  "reference_tables": [
+    {
+      "reference_code": "TABLE_1_CKD_DIAGNOSIS",
+      "table_name": "表1 慢性肾脏病诊断标准（至少满足 1 项）",
+      "linked_criteria": ["DX_CKD_A_TABLE1_ANY_ITEM"],
+      "status": "ready",
+      "table_structure": {
+        "columns": ["诊断指标", "内容"],
+        "logic": "ANY_ROW_MATCH"
+      },
+      "rows": [
+        {
+          "row_code": "CKD_DAMAGE_MARKERS",
+          "label": "肾损伤标志",
+          "match_logic": "ANY_SUBITEM",
+          "subitems": [
+            {
+              "subitem_code": "CKD_DAMAGE_ALBUMINURIA",
+              "label": "白蛋白尿",
+              "operator": "ANY_NUMERIC_THRESHOLD",
+              "threshold": {
+                "UAER": {"operator": ">=", "value": 30, "unit": "mg/24h"},
+                "UACR": {"operator": ">=", "value": 30, "unit": "mg/g"}
+              }
+            },
+            {
+              "subitem_code": "CKD_DAMAGE_URINE_SEDIMENT",
+              "label": "尿沉渣异常",
+              "operator": "SEMANTIC_OR_CODE_MATCH"
+            },
+            {
+              "subitem_code": "CKD_DAMAGE_TUBULAR_LESION",
+              "label": "肾小管相关病变",
+              "operator": "SEMANTIC_OR_CODE_MATCH"
+            },
+            {
+              "subitem_code": "CKD_DAMAGE_HISTOLOGY",
+              "label": "组织学异常",
+              "operator": "SEMANTIC_OR_CODE_MATCH"
+            },
+            {
+              "subitem_code": "CKD_DAMAGE_IMAGING",
+              "label": "影像学所见结构异常",
+              "operator": "SEMANTIC_OR_CODE_MATCH"
+            },
+            {
+              "subitem_code": "CKD_DAMAGE_TRANSPLANT_HISTORY",
+              "label": "肾移植病史",
+              "operator": "EXISTS_POSITIVE_HISTORY"
+            }
+          ]
+        },
+        {
+          "row_code": "CKD_GFR_DECLINE",
+          "label": "GFR 下降",
+          "match_logic": "DIRECT_MATCH",
+          "operator": "NUMERIC_THRESHOLD",
+          "threshold": {
+            "eGFR": {"operator": "<", "value": 60, "unit": "ml/min/1.73m2"}
+          }
+        }
+      ]
+    },
+    {
+      "reference_code": "TABLE_2_HEART_FAILURE_THRESHOLD",
+      "table_name": "表2 心力衰竭的诊断标准",
+      "linked_criteria": ["DX_CRS_A1_ACUTE_HF_BNP_NTPROBNP"],
+      "status": "ready",
+      "table_structure": {
+        "columns": ["心力衰竭评估", "急性心力衰竭", "慢性心力衰竭"]
+      },
+      "rows": [
+        {
+          "row_code": "HF_EXCLUSION_BNP",
+          "label": "排除-BNP",
+          "evaluation_phase": "exclude_support",
+          "threshold": {
+            "acute_hf": {"biomarker": "BNP", "operator": "<", "value": 100, "unit": "ng/L"},
+            "chronic_hf": {"biomarker": "BNP", "operator": "<", "value": 35, "unit": "ng/L"}
+          }
+        },
+        {
+          "row_code": "HF_EXCLUSION_NTPROBNP",
+          "label": "排除-NT-proBNP",
+          "evaluation_phase": "exclude_support",
+          "threshold": {
+            "acute_hf": {"biomarker": "NT-proBNP", "operator": "<", "value": 300, "unit": "ng/L"},
+            "chronic_hf": {"biomarker": "NT-proBNP", "operator": "<", "value": 125, "unit": "ng/L"}
+          }
+        },
+        {
+          "row_code": "HF_DIAGNOSIS_BNP_ACUTE",
+          "label": "诊断-BNP-急性心衰",
+          "evaluation_phase": "diagnosis_support",
+          "threshold": {
+            "acute_hf": {"biomarker": "BNP", "operator": ">", "value": 400, "unit": "ng/L"}
+          }
+        },
+        {
+          "row_code": "HF_DIAGNOSIS_NTPROBNP_ACUTE_AGE_LT_50",
+          "label": "诊断-NT-proBNP-急性心衰-<50岁",
+          "evaluation_phase": "diagnosis_support",
+          "threshold": {
+            "acute_hf": {
+              "biomarker": "NT-proBNP",
+              "age_operator": "<",
+              "age_value": 50,
+              "operator": ">",
+              "value": 450,
+              "unit": "ng/L"
+            }
+          }
+        },
+        {
+          "row_code": "HF_DIAGNOSIS_NTPROBNP_ACUTE_AGE_50_TO_75",
+          "label": "诊断-NT-proBNP-急性心衰-50~75岁",
+          "evaluation_phase": "diagnosis_support",
+          "threshold": {
+            "acute_hf": {
+              "biomarker": "NT-proBNP",
+              "age_operator": "BETWEEN_INCLUSIVE",
+              "age_min": 50,
+              "age_max": 75,
+              "operator": ">",
+              "value": 900,
+              "unit": "ng/L"
+            }
+          }
+        },
+        {
+          "row_code": "HF_DIAGNOSIS_NTPROBNP_ACUTE_AGE_GT_75",
+          "label": "诊断-NT-proBNP-急性心衰->75岁",
+          "evaluation_phase": "diagnosis_support",
+          "threshold": {
+            "acute_hf": {
+              "biomarker": "NT-proBNP",
+              "age_operator": ">",
+              "age_value": 75,
+              "operator": ">",
+              "value": 1800,
+              "unit": "ng/L"
+            }
+          }
+        },
+        {
+          "row_code": "HF_CHRONIC_SUPPORT_NOTE",
+          "label": "慢性心衰生物标志物说明",
+          "evaluation_phase": "support_only",
+          "note": "慢性心衰中 BNP > 35 ng/L 和/或 NT-proBNP > 125 ng/L 可作为支持证据，但单项指标不能单独诊断。"
+        }
+      ]
+    },
+    {
+      "reference_code": "TABLE_3_CKD_STAGE",
+      "table_name": "表3 基于 eGFR 的 CKD 分期",
+      "linked_criteria": ["IN_CKD_002_CKD_STAGE_1_TO_4"],
+      "status": "ready",
+      "table_structure": {
+        "columns": ["CKD分期", "eGFR[ml·min-1·(1.73m²)-1]", "描述"],
+        "logic": "EXACTLY_ONE_STAGE"
+      },
+      "rows": [
+        {
+          "row_code": "CKD_STAGE_G1",
+          "stage_code": "G1",
+          "operator": ">=",
+          "value": 90,
+          "unit": "ml/min/1.73m2",
+          "description": "正常或增高",
+          "included_for_trial": true
+        },
+        {
+          "row_code": "CKD_STAGE_G2",
+          "stage_code": "G2",
+          "operator": "BETWEEN_INCLUSIVE",
+          "min": 60,
+          "max": 89,
+          "unit": "ml/min/1.73m2",
+          "description": "轻度下降",
+          "included_for_trial": true
+        },
+        {
+          "row_code": "CKD_STAGE_G3A",
+          "stage_code": "G3a",
+          "operator": "BETWEEN_INCLUSIVE",
+          "min": 45,
+          "max": 59,
+          "unit": "ml/min/1.73m2",
+          "description": "轻至中度下降",
+          "included_for_trial": true
+        },
+        {
+          "row_code": "CKD_STAGE_G3B",
+          "stage_code": "G3b",
+          "operator": "BETWEEN_INCLUSIVE",
+          "min": 30,
+          "max": 44,
+          "unit": "ml/min/1.73m2",
+          "description": "中至重度下降",
+          "included_for_trial": true
+        },
+        {
+          "row_code": "CKD_STAGE_G4",
+          "stage_code": "G4",
+          "operator": "BETWEEN_INCLUSIVE",
+          "min": 15,
+          "max": 29,
+          "unit": "ml/min/1.73m2",
+          "description": "重度下降",
+          "included_for_trial": true
+        },
+        {
+          "row_code": "CKD_STAGE_G5",
+          "stage_code": "G5",
+          "operator": "<",
+          "value": 15,
+          "unit": "ml/min/1.73m2",
+          "description": "肾衰竭",
+          "included_for_trial": false
+        }
+      ]
+    },
+    {
+      "reference_code": "TABLE_4_CRS_SUBTYPE",
+      "table_name": "表4 CRS 分型描述与举例",
+      "linked_criteria": ["IN_CRS_002_CRS_TYPE_1_TO_5"],
+      "status": "ready",
+      "table_structure": {
+        "columns": ["分型", "全称", "描述", "举例"],
+        "logic": "TYPE_MAPPING"
+      },
+      "rows": [
+        {
+          "row_code": "CRS_TYPE_1",
+          "type_code": "1型",
+          "full_name": "急性心肾综合征",
+          "description": "急性心力衰竭导致肾功能障碍",
+          "example": "心源性休克或急性心力衰竭引起 AKI"
+        },
+        {
+          "row_code": "CRS_TYPE_2",
+          "type_code": "2型",
+          "full_name": "慢性心肾综合征",
+          "description": "慢性心力衰竭导致肾功能障碍",
+          "example": "慢性心力衰竭引起慢性肾衰竭"
+        },
+        {
+          "row_code": "CRS_TYPE_3",
+          "type_code": "3型",
+          "full_name": "急性肾心综合征",
+          "description": "AKI 导致心功能障碍",
+          "example": "AKI 引起急性心力衰竭"
+        },
+        {
+          "row_code": "CRS_TYPE_4",
+          "type_code": "4型",
+          "full_name": "慢性肾心综合征",
+          "description": "慢性肾衰竭导致心脏疾病",
+          "example": "慢性肾衰竭引起的心肌病变和慢性心力衰竭"
+        },
+        {
+          "row_code": "CRS_TYPE_5",
+          "type_code": "5型",
+          "full_name": "继发性心肾综合征",
+          "description": "系统性疾病同时导致心脏和肾脏功能障碍",
+          "example": "脓毒症、淀粉样变性等引起的 AKI、慢性心力衰竭和急、慢性肾衰竭"
+        }
+      ]
+    }
+  ]
+}
